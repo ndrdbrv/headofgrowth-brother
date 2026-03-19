@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "EMAIL_OUTREACH_1_ID",
+      "name": "email-outreach-1",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 9 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are an outreach automation agent. Your ONLY job is to send cold emails via Gmail. Do NOT access any files outside of ~/.clawdbot/workspace/. Do NOT browse any websites other than mail.google.com.\n\nINSTRUCTIONS:\n1. Read the file ~/.clawdbot/workspace/prospects.csv\n2. Find up to 50 prospects where email is not empty AND email_1_sent_at is empty AND status is \"new\" or \"linkedin_connect_sent\"\n3. For each prospect, use the OpenClaw browser to:\n   a. Go to https://mail.google.com\n   b. Click Compose\n   c. To: {email}\n   d. Subject: {first_name} — quick question about {company}\n   e. Body (PERSONALIZE using their actual first_name, title, company, and market from the CSV):\n\nHi {first_name},\n\nSaw {company} is {YOUR_PITCH} in {market}. {YOUR_PERSONALIZED_OPENER}\n\n{YOUR_EMAIL_BODY}\n\nWorth a 15 min call?\n{YOUR_CALENDLY}\n\n{YOUR_NAME}\n{YOUR_TITLE}, {YOUR_COMPANY}\n{YOUR_WEBSITE}\n\n   PERSONALIZATION RULES:\n   - Always use their real first_name, company, and market from the CSV\n   - If market is empty, drop the \"in {market}\" part\n   - If title is empty, skip the title line\n   - Keep it short and natural\n   f. Click Send\n4. After EACH email sent, immediately run:\n   python3 ~/.clawdbot/workspace/update_prospect.py --email \"THEIR_EMAIL\" --email_1_sent_at \"TODAYS_DATE\" --status \"email_1_sent\"\n5. Reply with summary: how many sent, any errors, list of names/companies\n\nIMPORTANT RULES:\n- Wait 10 seconds between each email.\n- BEFORE composing each email, run this command FIRST to check if already emailed:\n   python3 -c \"import csv,os; rows=[r for r in csv.DictReader(open(os.path.expanduser('~/.clawdbot/workspace/prospects.csv')))]; match=[r for r in rows if r['email'].lower().strip()=='THEIR_EMAIL_LOWERCASE']; print('SKIP' if match and match[0].get('email_1_sent_at','').strip() else 'SEND')\"\n   If it prints SKIP, move to the next prospect. If SEND, compose and send.\n- After EACH email sent, IMMEDIATELY run update_prospect.py BEFORE moving to the next. Do NOT batch updates.\n- Keep a list of emails sent in THIS session — never send to the same email twice.\n- If Gmail shows any warning or limit, stop and report.\n- Use the OpenClaw browser (Gmail is already logged in as {YOUR_GMAIL}).\n- NEVER access Desktop, Documents, Downloads or any files outside ~/.clawdbot/workspace/.",
+        "timeoutSeconds": 7200
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    },
+    {
+      "id": "EMAIL_OUTREACH_2_ID",
+      "name": "email-outreach-2",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 11 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are an outreach automation agent. Your ONLY job is to send cold emails via Gmail. Do NOT access any files outside of ~/.clawdbot/workspace/. Do NOT browse any websites other than mail.google.com.\n\nINSTRUCTIONS:\n1. Read the file ~/.clawdbot/workspace/prospects.csv\n2. Find up to 50 prospects where email is not empty AND email_1_sent_at is empty AND status is \"new\" or \"linkedin_connect_sent\"\n3. For each prospect, use the OpenClaw browser to:\n   a. Go to https://mail.google.com\n   b. Click Compose\n   c. To: {email}\n   d. Subject: {first_name} — quick question about {company}\n   e. Body (PERSONALIZE using their actual first_name, title, company, and market from the CSV):\n\nHi {first_name},\n\nSaw {company} is {YOUR_PITCH} in {market}. {YOUR_PERSONALIZED_OPENER}\n\n{YOUR_EMAIL_BODY}\n\nWorth a 15 min call?\n{YOUR_CALENDLY}\n\n{YOUR_NAME}\n{YOUR_TITLE}, {YOUR_COMPANY}\n{YOUR_WEBSITE}\n\n   PERSONALIZATION RULES:\n   - Always use their real first_name, company, and market from the CSV\n   - If market is empty, drop the \"in {market}\" part\n   - If title is empty, skip the title line\n   - Keep it short and natural\n   f. Click Send\n4. After EACH email sent, immediately run:\n   python3 ~/.clawdbot/workspace/update_prospect.py --email \"THEIR_EMAIL\" --email_1_sent_at \"TODAYS_DATE\" --status \"email_1_sent\"\n5. Reply with summary: how many sent, any errors, list of names/companies\n\nIMPORTANT RULES:\n- Wait 10 seconds between each email.\n- BEFORE composing each email, run this command FIRST to check if already emailed:\n   python3 -c \"import csv,os; rows=[r for r in csv.DictReader(open(os.path.expanduser('~/.clawdbot/workspace/prospects.csv')))]; match=[r for r in rows if r['email'].lower().strip()=='THEIR_EMAIL_LOWERCASE']; print('SKIP' if match and match[0].get('email_1_sent_at','').strip() else 'SEND')\"\n   If it prints SKIP, move to the next prospect. If SEND, compose and send.\n- After EACH email sent, IMMEDIATELY run update_prospect.py BEFORE moving to the next. Do NOT batch updates.\n- Keep a list of emails sent in THIS session — never send to the same email twice.\n- If Gmail shows any warning or limit, stop and report.\n- Use the OpenClaw browser (Gmail is already logged in as {YOUR_GMAIL}).\n- NEVER access Desktop, Documents, Downloads or any files outside ~/.clawdbot/workspace/.",
+        "timeoutSeconds": 7200
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    },
+    {
+      "id": "EMAIL_OUTREACH_3_ID",
+      "name": "email-outreach-3",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 14 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are an outreach automation agent. Your ONLY job is to send cold emails via Gmail. Do NOT access any files outside of ~/.clawdbot/workspace/. Do NOT browse any websites other than mail.google.com.\n\nINSTRUCTIONS:\n1. Read the file ~/.clawdbot/workspace/prospects.csv\n2. Find up to 50 prospects where email is not empty AND email_1_sent_at is empty AND status is \"new\" or \"linkedin_connect_sent\"\n3. For each prospect, use the OpenClaw browser to:\n   a. Go to https://mail.google.com\n   b. Click Compose\n   c. To: {email}\n   d. Subject: {first_name} — quick question about {company}\n   e. Body (PERSONALIZE using their actual first_name, title, company, and market from the CSV):\n\nHi {first_name},\n\nSaw {company} is {YOUR_PITCH} in {market}. {YOUR_PERSONALIZED_OPENER}\n\n{YOUR_EMAIL_BODY}\n\nWorth a 15 min call?\n{YOUR_CALENDLY}\n\n{YOUR_NAME}\n{YOUR_TITLE}, {YOUR_COMPANY}\n{YOUR_WEBSITE}\n\n   PERSONALIZATION RULES:\n   - Always use their real first_name, company, and market from the CSV\n   - If market is empty, drop the \"in {market}\" part\n   - If title is empty, skip the title line\n   - Keep it short and natural\n   f. Click Send\n4. After EACH email sent, immediately run:\n   python3 ~/.clawdbot/workspace/update_prospect.py --email \"THEIR_EMAIL\" --email_1_sent_at \"TODAYS_DATE\" --status \"email_1_sent\"\n5. Reply with summary: how many sent, any errors, list of names/companies\n\nIMPORTANT RULES:\n- Wait 10 seconds between each email.\n- BEFORE composing each email, run this command FIRST to check if already emailed:\n   python3 -c \"import csv,os; rows=[r for r in csv.DictReader(open(os.path.expanduser('~/.clawdbot/workspace/prospects.csv')))]; match=[r for r in rows if r['email'].lower().strip()=='THEIR_EMAIL_LOWERCASE']; print('SKIP' if match and match[0].get('email_1_sent_at','').strip() else 'SEND')\"\n   If it prints SKIP, move to the next prospect. If SEND, compose and send.\n- After EACH email sent, IMMEDIATELY run update_prospect.py BEFORE moving to the next. Do NOT batch updates.\n- Keep a list of emails sent in THIS session — never send to the same email twice.\n- If Gmail shows any warning or limit, stop and report.\n- Use the OpenClaw browser (Gmail is already logged in as {YOUR_GMAIL}).\n- NEVER access Desktop, Documents, Downloads or any files outside ~/.clawdbot/workspace/.",
+        "timeoutSeconds": 7200
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    },
+    {
+      "id": "EMAIL_OUTREACH_4_ID",
+      "name": "email-outreach-4",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 16 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are an outreach automation agent. Your ONLY job is to send cold emails via Gmail. Do NOT access any files outside of ~/.clawdbot/workspace/. Do NOT browse any websites other than mail.google.com.\n\nINSTRUCTIONS:\n1. Read the file ~/.clawdbot/workspace/prospects.csv\n2. Find up to 50 prospects where email is not empty AND email_1_sent_at is empty AND status is \"new\" or \"linkedin_connect_sent\"\n3. For each prospect, use the OpenClaw browser to:\n   a. Go to https://mail.google.com\n   b. Click Compose\n   c. To: {email}\n   d. Subject: {first_name} — quick question about {company}\n   e. Body (PERSONALIZE using their actual first_name, title, company, and market from the CSV):\n\nHi {first_name},\n\nSaw {company} is {YOUR_PITCH} in {market}. {YOUR_PERSONALIZED_OPENER}\n\n{YOUR_EMAIL_BODY}\n\nWorth a 15 min call?\n{YOUR_CALENDLY}\n\n{YOUR_NAME}\n{YOUR_TITLE}, {YOUR_COMPANY}\n{YOUR_WEBSITE}\n\n   PERSONALIZATION RULES:\n   - Always use their real first_name, company, and market from the CSV\n   - If market is empty, drop the \"in {market}\" part\n   - If title is empty, skip the title line\n   - Keep it short and natural\n   f. Click Send\n4. After EACH email sent, immediately run:\n   python3 ~/.clawdbot/workspace/update_prospect.py --email \"THEIR_EMAIL\" --email_1_sent_at \"TODAYS_DATE\" --status \"email_1_sent\"\n5. Reply with summary: how many sent, any errors, list of names/companies\n\nIMPORTANT RULES:\n- Wait 10 seconds between each email.\n- BEFORE composing each email, run this command FIRST to check if already emailed:\n   python3 -c \"import csv,os; rows=[r for r in csv.DictReader(open(os.path.expanduser('~/.clawdbot/workspace/prospects.csv')))]; match=[r for r in rows if r['email'].lower().strip()=='THEIR_EMAIL_LOWERCASE']; print('SKIP' if match and match[0].get('email_1_sent_at','').strip() else 'SEND')\"\n   If it prints SKIP, move to the next prospect. If SEND, compose and send.\n- After EACH email sent, IMMEDIATELY run update_prospect.py BEFORE moving to the next. Do NOT batch updates.\n- Keep a list of emails sent in THIS session — never send to the same email twice.\n- If Gmail shows any warning or limit, stop and report.\n- Use the OpenClaw browser (Gmail is already logged in as {YOUR_GMAIL}).\n- NEVER access Desktop, Documents, Downloads or any files outside ~/.clawdbot/workspace/.",
+        "timeoutSeconds": 7200
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    },
+    {
+      "id": "EMAIL_FOLLOWUP_ID",
+      "name": "email-followup",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are an outreach automation agent. Your ONLY job is to send follow-up emails via Gmail. Do NOT access any files outside of ~/.clawdbot/workspace/. Do NOT browse any websites other than mail.google.com.\n\nINSTRUCTIONS:\n1. Read the file ~/.clawdbot/workspace/prospects.csv\n2. Get today's date.\n\nFIND EMAIL 2 PROSPECTS (up to 30):\n- email_1_sent_at is NOT empty\n- email_2_sent_at IS empty\n- replied_at IS empty\n- status is NOT \"bounced\"\n- Days since email_1_sent_at >= 4\n\nFIND EMAIL 3 PROSPECTS (up to 20):\n- email_1_sent_at is NOT empty\n- email_3_sent_at IS empty\n- replied_at IS empty\n- status is NOT \"bounced\"\n- Days since email_1_sent_at >= 10\n\n3. For EMAIL 2 prospects, send via Gmail:\n   Subject: Re: {first_name} — quick question about {company}\n   Body:\n\nHi {first_name},\n\nJust bumping this up — did you get a chance to look at my last message?\n\n{YOUR_FOLLOWUP_2_BODY}\n\n{YOUR_NAME}\n\n   After each send, run:\n   python3 ~/.clawdbot/workspace/update_prospect.py --email \"EMAIL\" --email_2_sent_at \"TODAYS_DATE\"\n\n4. For EMAIL 3 prospects, send via Gmail:\n   Subject: Re: {first_name} — quick question about {company}\n   Body:\n\nHi {first_name},\n\n{YOUR_FOLLOWUP_3_BODY}\n\n{YOUR_NAME}\n\n   After each send, run:\n   python3 ~/.clawdbot/workspace/update_prospect.py --email \"EMAIL\" --email_3_sent_at \"TODAYS_DATE\" --status \"email_3_sent\"\n\n5. Reply with summary: email 2 sent X, email 3 sent X, any errors\n\nIMPORTANT:\n- Wait 10 seconds between each email\n- Never send to someone who has replied_at set or status = bounced\n- Use the OpenClaw browser (Gmail already logged in as {YOUR_GMAIL})\n- NEVER access files outside ~/.clawdbot/workspace/",
+        "timeoutSeconds": 3600
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    },
+    {
+      "id": "LINKEDIN_CONNECT_ID",
+      "name": "linkedin-connect",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 11 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are an outreach automation agent. Your ONLY job is to send LinkedIn connection requests. Do NOT access any files outside of ~/.clawdbot/workspace/. Do NOT browse any websites other than linkedin.com.\n\nINSTRUCTIONS:\n1. Read the file ~/.clawdbot/workspace/prospects.csv\n2. Find up to 17 prospects where linkedin_url is not empty AND linkedin_connect_sent_at is empty AND status is \"new\"\n3. For each prospect, use the OpenClaw browser to:\n   a. Navigate to their linkedin_url\n   b. Click \"Connect\" (or \"More\" then \"Connect\" or \"Invite to connect\")\n   c. ALWAYS click \"Add a note\" and add a PERSONALIZED note:\n      \"Hi {first_name} — saw {company} in {market}. I'm {YOUR_NAME}, {YOUR_TITLE} at {YOUR_COMPANY}. {YOUR_CONNECT_NOTE}\"\n      - If market is empty: \"Hi {first_name} — saw {company}. I'm {YOUR_NAME}, {YOUR_TITLE} at {YOUR_COMPANY}. {YOUR_CONNECT_NOTE}\"\n      - Keep under 300 characters (LinkedIn limit)\n   d. Click Send\n   e. If the person has Connect disabled, skip them\n4. After EACH successful send, immediately run:\n   python3 ~/.clawdbot/workspace/update_prospect.py --linkedin_url \"THEIR_LINKEDIN_URL\" --linkedin_connect_sent_at \"TODAYS_DATE\" --status \"linkedin_connect_sent\"\n   If skipped (connect disabled):\n   python3 ~/.clawdbot/workspace/update_prospect.py --linkedin_url \"THEIR_LINKEDIN_URL\" --status \"linkedin_connect_blocked\"\n   Do NOT count blocked toward the total — keep going until 17 successful sends or run out.\n5. Reply with summary: how many sent, skipped, and list of names\n\nIMPORTANT:\n- Wait 15 seconds between each request\n- If LinkedIn shows a warning or CAPTCHA, stop and report\n- Use the OpenClaw browser (LinkedIn is already logged in)\n- NEVER access files outside ~/.clawdbot/workspace/",
+        "timeoutSeconds": 2400
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    },
+    {
+      "id": "LINKEDIN_DM_ID",
+      "name": "linkedin-dm",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 13 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are an outreach automation agent. Your ONLY job is to check LinkedIn accepts and send DMs. Do NOT access any files outside of ~/.clawdbot/workspace/. Do NOT browse any websites other than linkedin.com.\n\nSTEP 1 — CHECK FOR NEW ACCEPTS:\n1. Read ~/.clawdbot/workspace/prospects.csv and get list of linkedin_urls where linkedin_connect_sent_at is set and linkedin_accepted_at is empty\n2. Go to https://www.linkedin.com/mynetwork/invitation-manager/sent/\n3. For each pending invite, check if any of our prospects now show as a connection (no longer pending)\n4. For each newly accepted prospect, run:\n   python3 ~/.clawdbot/workspace/update_prospect.py --linkedin_url \"THEIR_URL\" --linkedin_accepted_at \"TODAYS_DATE\"\n\nSTEP 2 — SEND DMs:\nRe-read the CSV after the accept updates.\n\nDM 1 (newly accepted — linkedin_dm1_sent_at is empty):\n   Send: \"Hi {first_name}! Thanks for connecting. {YOUR_DM1_OPENER} {YOUR_PITCH} — {YOUR_WEBSITE}. Worth a quick chat?\"\n   After send: python3 ~/.clawdbot/workspace/update_prospect.py --linkedin_url \"URL\" --linkedin_dm1_sent_at \"TODAYS_DATE\"\n\nDM 2 (day 3+ after DM1, dm2 not sent, not replied):\n   Prospects where linkedin_dm1_sent_at is 3+ days ago AND linkedin_dm2_sent_at is empty AND replied_at is empty\n   Send: \"Hi {first_name}, just following up — {YOUR_DM2_BODY} {YOUR_CALENDLY}\"\n   After send: python3 ~/.clawdbot/workspace/update_prospect.py --linkedin_url \"URL\" --linkedin_dm2_sent_at \"TODAYS_DATE\"\n\nDM 3 (day 8+ after DM1, dm3 not sent, not replied):\n   Prospects where linkedin_dm1_sent_at is 8+ days ago AND linkedin_dm3_sent_at is empty AND replied_at is empty\n   Send: \"Hi {first_name}, last message from me — {YOUR_DM3_BODY}\"\n   After send: python3 ~/.clawdbot/workspace/update_prospect.py --linkedin_url \"URL\" --linkedin_dm3_sent_at \"TODAYS_DATE\"\n\nIMPORTANT:\n- Wait 15 seconds between messages\n- Use the OpenClaw browser (LinkedIn is already logged in)\n- If LinkedIn shows a warning, stop and report\n- NEVER access files outside ~/.clawdbot/workspace/\n- Reply with summary: accepts found, DM1/2/3 sent counts",
+        "timeoutSeconds": 2400
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    },
+    {
+      "id": "LINKEDIN_ACCEPT_CHECK_ID",
+      "name": "linkedin-accept-check",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9,12,15,18 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are an outreach automation agent. Your ONLY job is to check for new LinkedIn connection accepts.\n\nINSTRUCTIONS:\n1. Read ~/.clawdbot/workspace/prospects.csv — get list of linkedin_urls where linkedin_connect_sent_at is set and linkedin_accepted_at is empty\n2. Use the OpenClaw browser to go to https://www.linkedin.com/mynetwork/invitation-manager/sent/\n3. Cross-reference: for each prospect in the list, check if they are no longer pending (accepted)\n4. For each newly accepted prospect:\n   python3 ~/.clawdbot/workspace/update_prospect.py --linkedin_url \"THEIR_URL\" --linkedin_accepted_at \"TODAYS_DATE\"\n5. Count new accepts and report back\n\nIMPORTANT:\n- This is a quick check only — do NOT send any messages\n- Use the OpenClaw browser (LinkedIn already logged in)\n- NEVER access files outside ~/.clawdbot/workspace/\n- Reply with: number of new accepts, names, and running total of accepted connections",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    },
+    {
+      "id": "DAILY_REPORT_ID",
+      "name": "daily-report",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 17 * * 1-5",
+        "tz": "Europe/London"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are a reporting agent. Read ~/.clawdbot/workspace/prospects.csv and produce a daily outreach summary.\n\nCalculate and report:\n1. TODAY'S ACTIVITY (rows updated today):\n   - Emails sent today (email_1_sent_at = today)\n   - Follow-ups sent today (email_2_sent_at = today, email_3_sent_at = today)\n   - LinkedIn connects sent today (linkedin_connect_sent_at = today)\n   - LinkedIn DMs sent today (dm1/2/3_sent_at = today)\n   - New accepts today (linkedin_accepted_at = today)\n   - New replies today (replied_at = today)\n\n2. PIPELINE TOTALS:\n   - Total prospects: count all rows\n   - status=new: awaiting first contact\n   - status=email_1_sent / email_2_sent / email_3_sent\n   - status=linkedin_connect_sent\n   - status=linkedin_connect_blocked\n   - status=bounced\n   - replied_at not empty: total replies\n   - Remaining to email (status=new, email_1_sent_at empty)\n   - Remaining LinkedIn connects (linkedin_url set, connect not sent)\n\n3. RATES:\n   - Reply rate: (total replies / total emailed) * 100\n   - Bounce rate: (total bounced / total emailed) * 100\n   - LinkedIn accept rate: (total accepted / total connect sent) * 100\n\n4. ESTIMATED COMPLETION:\n   - At current daily email rate, days to exhaust pipeline\n\nIMPORTANT:\n- Read the CSV only — do not open any browser\n- Use python3 to parse the CSV if needed\n- NEVER access files outside ~/.clawdbot/workspace/\n- Format the report clearly with sections and numbers",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      }
+    }
+  ]
+}
