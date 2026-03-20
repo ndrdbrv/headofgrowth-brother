@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFG — Lead Emailer</title>
+  <link rel="icon" href="/static/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 48px;
+      gap: 10px;
+    }
+    .logo-wrap {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #ececec;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: -0.3px;
+    }
+    header p {
+      font-size: 14px;
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    .main { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 8px; }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 1px solid #e3e3e3;
+      border-radius: 10px;
+      padding: 40px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+      position: relative;
+      background: #fafafa;
+    }
+    .upload-zone:hover, .upload-zone.dragging {
+      border-color: #c0c0c0;
+      background: #f5f5f5;
+    }
+    .upload-zone input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer;
+      width: 100%; height: 100%; font-size: 0;
+    }
+    .upload-icon {
+      width: 32px; height: 32px; margin: 0 auto 12px;
+      color: #c0c0c0;
+    }
+    .upload-label { font-size: 14px; font-weight: 500; color: #1a1a1a; margin-bottom: 3px; }
+    .upload-sub { font-size: 12px; color: #b0b0b0; }
+
+    /* Leads table */
+    .leads-card {
+      border: 1px solid #e3e3e3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .leads-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      background: #fafafa;
+      border-bottom: 1px solid #e3e3e3;
+    }
+    .leads-count { font-size: 12px; font-weight: 600; color: #1a1a1a; }
+    .leads-file { font-size: 11px; color: #b0b0b0; }
+    .table-wrap { max-height: 160px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      padding: 6px 14px; text-align: left;
+      font-weight: 500; color: #a0a0a0; font-size: 11px;
+      border-bottom: 1px solid #ececec;
+      position: sticky; top: 0; background: #fafafa;
+    }
+    td { padding: 6px 14px; border-bottom: 1px solid #f3f3f3; color: #3a3a3a; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Button */
+    .btn-send {
+      width: 100%; padding: 12px;
+      background: #1a1a1a; color: #fff;
+      border: none; border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer; transition: opacity 0.12s;
+    }
+    .btn-send:hover:not(:disabled) { opacity: 0.85; }
+    .btn-send:disabled { background: #f0f0f0; color: #c0c0c0; cursor: not-allowed; }
+
+    /* Results */
+    .results-card {
+      border: 1px solid #e3e3e3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .results-bar {
+      display: flex; gap: 24px;
+      padding: 12px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid #e3e3e3;
+    }
+    .stat .n { font-size: 20px; font-weight: 700; display: block; }
+    .stat.ok .n { color: #1a1a1a; }
+    .stat.err .n { color: #c0614a; }
+    .stat .l { font-size: 11px; color: #b0b0b0; font-weight: 500; }
+    .result-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-bottom: 1px solid #f3f3f3; font-size: 13px;
+    }
+    .result-row:last-child { border-bottom: none; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .dot.ok { background: #1a1a1a; }
+    .dot.err { background: #c0614a; }
+    .rname { flex: 1; color: #1a1a1a; font-size: 13px; }
+    .remail { color: #b0b0b0; font-size: 12px; }
+    .rerr { color: #c0614a; font-size: 11px; }
+    .error-banner { padding: 12px 16px; color: #c0614a; font-size: 13px; }
+
+    .spinner {
+      display: inline-block; width: 12px; height: 12px;
+      border: 1.5px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+      vertical-align: middle; margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-wrap">
+      <img src="/static/logo.jpeg" alt="DFG">
+    </div>
+    <h1>DFG</h1>
+    <p>Upload leads — send instantly</p>
+  </header>
+
+  <div class="main">
+
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" id="file-input" accept=".csv,.xlsx,.xls">
+      <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <div class="upload-label" id="upload-label">Drop your leads file here</div>
+      <div class="upload-sub" id="upload-sub">CSV or Excel</div>
+    </div>
+
+    <div class="leads-card hidden" id="leads-card">
+      <div class="leads-bar">
+        <span class="leads-count" id="leads-count"></span>
+        <span class="leads-file" id="leads-file"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="leads-thead"></thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <button class="btn-send" id="send-btn" disabled>Upload leads to send</button>
+
+    <div class="results-card hidden" id="results-card">
+      <div class="results-bar" id="results-bar"></div>
+      <div id="results-list"></div>
+    </div>
+
+  </div>
+
+  <script>
+    let leads = [], columns = [];
+
+    const zone = document.getElementById('upload-zone');
+    const input = document.getElementById('file-input');
+
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragging'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragging'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('dragging');
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    input.addEventListener('change', () => { if (input.files[0]) handleFile(input.files[0]); });
+
+    async function handleFile(file) {
+      document.getElementById('upload-label').textContent = 'Loading...';
+      const fd = new FormData();
+      fd.append('file', file);
+      try {
+        const res = await fetch('/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.error) { alert(data.error); return; }
+        leads = data.leads;
+        columns = data.columns;
+        renderTable(file.name);
+        const btn = document.getElementById('send-btn');
+        btn.disabled = false;
+        btn.textContent = 'Send ' + leads.length + ' Email' + (leads.length !== 1 ? 's' : '');
+        document.getElementById('upload-label').textContent = file.name;
+        document.getElementById('upload-sub').textContent = leads.length + ' leads ready';
+      } catch (e) { alert('Upload failed: ' + e.message); }
+    }
+
+    function renderTable(filename) {
+      const thead = document.getElementById('leads-thead');
+      const tbody = document.getElementById('leads-tbody');
+      const hr = document.createElement('tr');
+      columns.forEach(c => { const th = document.createElement('th'); th.textContent = c; hr.appendChild(th); });
+      thead.textContent = ''; thead.appendChild(hr);
+      tbody.textContent = '';
+      leads.slice(0, 50).forEach(lead => {
+        const tr = document.createElement('tr');
+        columns.forEach(c => { const td = document.createElement('td'); td.textContent = lead[c] ?? ''; tr.appendChild(td); });
+        tbody.appendChild(tr);
+      });
+      document.getElementById('leads-count').textContent = leads.length + ' leads';
+      document.getElementById('leads-file').textContent = filename;
+      document.getElementById('leads-card').classList.remove('hidden');
+    }
+
+    document.getElementById('send-btn').addEventListener('click', async () => {
+      if (!leads.length) return;
+      const btn = document.getElementById('send-btn');
+      btn.disabled = true;
+      btn.textContent = '';
+      const sp = document.createElement('span'); sp.className = 'spinner';
+      btn.appendChild(sp);
+      btn.appendChild(document.createTextNode('Sending...'));
+      try {
+        const res = await fetch('/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ leads })
+        });
+        const data = await res.json();
+        renderResults(data);
+      } catch (e) { alert('Failed: ' + e.message); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Send ' + leads.length + ' Email' + (leads.length !== 1 ? 's' : '');
+      }
+    });
+
+    function renderResults(data) {
+      const card = document.getElementById('results-card');
+      const bar = document.getElementById('results-bar');
+      const list = document.getElementById('results-list');
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth' });
+      bar.textContent = ''; list.textContent = '';
+
+      if (data.error) {
+        const b = document.createElement('div'); b.className = 'error-banner';
+        b.textContent = 'Error: ' + data.error; bar.appendChild(b); return;
+      }
+
+      const sent = data.sent || [], failed = data.failed || [];
+      [{ n: sent.length, l: 'Sent', cls: 'ok' }, { n: failed.length, l: 'Failed', cls: 'err' }].forEach(s => {
+        const el = document.createElement('div'); el.className = 'stat ' + s.cls;
+        const num = document.createElement('span'); num.className = 'n'; num.textContent = s.n;
+        const lbl = document.createElement('span'); lbl.className = 'l'; lbl.textContent = s.l;
+        el.appendChild(num); el.appendChild(lbl); bar.appendChild(el);
+      });
+
+      [...sent.map(r => ({ ok: true, ...r })), ...failed.map(r => ({ ok: false, ...r }))].forEach(r => {
+        const row = document.createElement('div'); row.className = 'result-row';
+        const dot = document.createElement('div'); dot.className = 'dot ' + (r.ok ? 'ok' : 'err');
+        const name = document.createElement('div'); name.className = 'rname'; name.textContent = r.name || r.email;
+        const email = document.createElement('div'); email.className = 'remail'; email.textContent = r.email;
+        row.appendChild(dot); row.appendChild(name); row.appendChild(email);
+        if (!r.ok && r.error) {
+          const err = document.createElement('div'); err.className = 'rerr'; err.textContent = r.error;
+          row.appendChild(err);
+        }
+        list.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>
